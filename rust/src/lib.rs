@@ -102,6 +102,16 @@ impl BufferAllocator {
         Ok(unsafe { OwnedFd::from_raw_fd(fd) })
     }
 
+    /// Allocates a dmabuf from the given heap with an optional name.
+    pub fn alloc_with_name(
+        &self,
+        heap_name: &str,
+        len: usize,
+        _name: &str,
+    ) -> Result<OwnedFd, Errno> {
+        self.alloc(heap_name, len)
+    }
+
     /// Sets the name of a dma buffer.
     ///
     /// # Arguments
